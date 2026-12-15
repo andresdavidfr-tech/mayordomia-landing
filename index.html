@@ -16,6 +16,13 @@ button{font-family:inherit}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(max-width:859px){.simleft{display:contents}.g1,.g2,.chat{flex:1 1 100%!important;max-width:none!important;min-width:0}.g1{order:1}.chat{order:2}.g2{order:3}.tabs{flex-direction:row!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tabs button{width:auto!important;min-width:240px;flex:none;scroll-snap-align:start}}
 @media(max-width:640px){.nl{display:none!important}.herobtns .btn{flex:1 1 100%}}
+.fl{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#F2EFEA}
+.fl input[type=text],.fl input[type=tel],.fl input[type=email]{min-height:48px;box-sizing:border-box;border-radius:14px;border:1.5px solid #8A8272;background:#F2EFEA;color:#111111;padding:0 16px;font-size:16px;font-family:inherit;font-weight:400}
+.fl input:focus{outline:3px solid #C9BA9E;outline-offset:1px}
+.pill{position:relative}.pill input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.pill span{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid #8A8272;color:#F2EFEA;font-weight:600;font-size:15px}
+.pill input:checked+span{background:#C9BA9E;color:#111111;border-color:#C9BA9E}
+.pill input:focus-visible+span{outline:3px solid #C9BA9E;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -235,9 +242,21 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 <div style="max-width:1120px;margin:0 auto;padding:0 24px">
 <div style="background:#111111;color:#F2EFEA;border-radius:28px;padding:clamp(40px,8vw,64px) clamp(20px,5vw,40px);text-align:center">
 <h2 style="margin:0 auto;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:680px">Que tu WhatsApp trabaje también cuando vos descansás.</h2>
-<p style="margin:20px auto 0;font-size:18px;line-height:1.55;color:#CFC7B6;max-width:560px">Contanos qué vendés y cómo atendés hoy, y te pasamos un presupuesto de implementación.</p>
-<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px">
-<a class="btn btn-main" href="https://wa.me/5491134041112?text=Hola%2C%20quiero%20un%20presupuesto%20de%20MayordomIA">Escribir por WhatsApp</a>
+<p style="margin:20px auto 0;font-size:18px;line-height:1.55;color:#CFC7B6;max-width:560px">Dejanos tus datos y un representante se comunica con vos para pasarte un presupuesto de implementación.</p>
+<form id="cform" novalidate style="margin:32px auto 0;max-width:460px;text-align:left;display:flex;flex-direction:column;gap:16px">
+<label class="fl">Nombre<input id="f-nombre" name="nombre" type="text" autocomplete="name" required maxlength="80" placeholder="Tu nombre"></label>
+<fieldset class="fl" style="border:0;padding:0;margin:0"><legend style="padding:0;margin-bottom:8px">¿Cómo preferís que te contactemos?</legend>
+<div style="display:flex;flex-wrap:wrap;gap:8px">
+<label class="pill"><input type="radio" name="preferencia" value="WhatsApp" checked><span>WhatsApp</span></label>
+<label class="pill"><input type="radio" name="preferencia" value="Llamada"><span>Llamada</span></label>
+<label class="pill"><input type="radio" name="preferencia" value="Mail"><span>Mail</span></label>
+</div></fieldset>
+<label class="fl"><span id="f-clabel">Tu número de WhatsApp</span><input id="f-contacto" name="contacto" type="tel" inputmode="tel" autocomplete="tel" required maxlength="80" placeholder="11 2345 6789"></label>
+<input type="text" name="_honey" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" aria-hidden="true">
+<label style="display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.45;color:#CFC7B6"><input id="f-ok" type="checkbox" required style="margin-top:3px;flex:none;width:18px;height:18px;accent-color:#C9BA9E"><span>Acepto que me contacten por el medio elegido para hablar de MayordomIA. Uso estos datos solo para eso (Ley 25.326).</span></label>
+<button id="f-send" class="btn btn-main" type="submit" style="border:0;cursor:pointer">Quiero que me contacten</button>
+<p id="f-msg" role="status" aria-live="polite" style="margin:0;font-size:15px;line-height:1.5;min-height:22px;text-align:center"></p>
+</form>
 </div>
 </div>
 </div>
@@ -317,6 +336,31 @@ $('replay').onclick=play;
 $('agent-name').addEventListener('input',(e)=>{name=e.target.value;render();});
 play();
 
+
+(function(){
+var ENDPOINT='https://formsubmit.co/ajax/andresdavidfr@gmail.com';
+var f=document.getElementById('cform');if(!f)return;
+var c=document.getElementById('f-contacto'),lab=document.getElementById('f-clabel'),msg=document.getElementById('f-msg'),btn=document.getElementById('f-send');
+function pref(){return f.querySelector('input[name=preferencia]:checked').value}
+function sync(){var p=pref();
+ if(p==='Mail'){lab.textContent='Tu mail';c.type='email';c.inputMode='email';c.autocomplete='email';c.placeholder='nombre@dominio.com'}
+ else{lab.textContent=p==='Llamada'?'Tu número de teléfono':'Tu número de WhatsApp';c.type='tel';c.inputMode='tel';c.autocomplete='tel';c.placeholder='11 2345 6789'}
+ c.value=''}
+f.querySelectorAll('input[name=preferencia]').forEach(function(r){r.addEventListener('change',sync)});
+function say(t,ok){msg.textContent=t;msg.style.color=ok?'#C9BA9E':'#F2B8A8'}
+f.addEventListener('submit',function(e){e.preventDefault();
+ var n=f.nombre.value.trim(),v=c.value.trim(),p=pref();
+ if(n.length<2){say('Escribí tu nombre.');f.nombre.focus();return}
+ if(p==='Mail'?!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v):v.replace(/\D/g,'').length<8){say(p==='Mail'?'Revisá el mail.':'Revisá el número.');c.focus();return}
+ if(!document.getElementById('f-ok').checked){say('Necesitamos tu consentimiento para contactarte.');return}
+ btn.disabled=true;say('Enviando…',true);
+ fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify({nombre:n,preferencia:p,contacto:v,consentimiento:'Sí',fecha:new Date().toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires'}),_subject:'Nuevo contacto MayordomIA: '+n,_honey:f._honey.value,_template:'table'})})
+ .then(function(r){return r.json()}).then(function(d){
+  if(d&&(d.success===true||d.success==='true')){f.reset();sync();say('¡Gracias! Un representante te contacta por '+p+'.',true);btn.textContent='Enviado'}
+  else{throw new Error('x')}})
+ .catch(function(){btn.disabled=false;say('No pudimos enviar tus datos. Probá de nuevo en un rato.')})
+});
+})();
 </script>
 </body>
 </html>
