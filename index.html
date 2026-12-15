@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MayordomIA: agentes de WhatsApp para pymes</title>
+<meta name="description" content="Agentes de IA que atienden tu WhatsApp con la pasión del dueño, con los datos reales de tu Drive.">
+<link rel="icon" type="image/png" href="assets/mascota.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;font-family:'DM Sans',system-ui,sans-serif;color:#111111;background:#F2EFEA}
+a{color:#5B572B}a:hover{color:#3A3631}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;box-sizing:border-box}
+.btn-main{background:#C9BA9E;color:#111111}.btn-main:hover{background:#D8CCB4;color:#111111}
+button{font-family:inherit}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media(max-width:859px){.simleft{display:contents}.g1,.g2,.chat{flex:1 1 100%!important;max-width:none!important;min-width:0}.g1{order:1}.chat{order:2}.g2{order:3}.tabs{flex-direction:row!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tabs button{width:auto!important;min-width:240px;flex:none;scroll-snap-align:start}}
+@media(max-width:640px){.nl{display:none!important}.herobtns .btn{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div style="width:100%;background:#F2EFEA">
+
+<!-- NAV + HERO -->
+<header style="background:#C9BA9E;color:#111111">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<nav style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 0">
+<div style="display:flex;align-items:center;gap:12px">
+<span style="display:inline-block;background:#111111;color:#F2EFEA;border-radius:999px;padding:10px clamp(16px,4vw,24px);font-family:'Montserrat',system-ui,sans-serif;font-size:clamp(20px,5vw,24px);font-weight:700;letter-spacing:-0.01em">MayordomIA</span>
+<img src="assets/mascota.png" alt="Mascota de MayordomIA" style="width:clamp(48px,12vw,60px);height:clamp(48px,12vw,60px);border-radius:50%;object-fit:cover;flex:none">
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px;font-weight:500">
+<a class="nl" href="#simulacion" style="color:#111111;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Simulación</a>
+<a class="nl" href="#personalizacion" style="color:#111111;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Personalización</a>
+<a class="nl" href="#paquetes" style="color:#111111;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Paquetes</a>
+<a class="btn" href="#contacto" style="min-height:44px;padding:0 20px;font-size:15px;background:#111111;color:#F2EFEA">Pedir presupuesto</a>
+</div>
+</nav>
+<div style="padding:clamp(40px,8vw,72px) 0 clamp(56px,10vw,104px);max-width:820px">
+<h1 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:clamp(38px,10vw,72px);line-height:1.02;letter-spacing:-0.025em">Atiende como vos. Sin dormir.</h1>
+<p style="margin:28px 0 0;font-size:clamp(17px,4.6vw,21px);line-height:1.5;color:#111111;max-width:640px">Tu mayordomo digital atiende cada WhatsApp con la pasión del dueño, con los precios y el stock reales de tu planilla de Drive. Cuando hay que cerrar la venta, te pasa la conversación a ti.</p>
+<div class="herobtns" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+<a class="btn" href="#simulacion" style="background:#111111;color:#F2EFEA">Ver una conversación</a>
+<a class="btn" href="#paquetes" style="border:1.5px solid #111111;color:#111111">Ver paquetes</a>
+</div>
+<p style="margin:40px 0 0;font-size:15px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">No duerme · No falta · Siempre atento y dispuesto</p>
+</div>
+</div>
+</header>
+
+<!-- SIMULACIÓN -->
+<section id="simulacion" style="padding:clamp(56px,10vw,96px) 0;background:#F2EFEA">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5B572B">Simulación</p>
+<h2 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:760px">Mirá cómo atiende a tus clientes.</h2>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.55;color:#2E2A24;max-width:640px">Elegí una situación típica y cambiá el tono del agente para ver cómo se adapta. Son conversaciones de ejemplo.</p>
+<div class="simwrap" style="display:flex;flex-wrap:wrap;gap:clamp(28px,5vw,48px);margin-top:clamp(32px,5vw,48px);align-items:flex-start">
+<div class="simleft" style="flex:1 1 360px;min-width:0;display:flex;flex-direction:column;gap:32px">
+<div class="g1">
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;color:#2E2A24">Situación</p>
+<div id="tabs" class="tabs" style="display:flex;flex-direction:column;gap:10px"></div>
+</div>
+<div class="g2" style="display:flex;flex-direction:column;gap:32px">
+<div>
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;color:#2E2A24">Tono del agente</p>
+<div style="display:flex;gap:10px;flex-wrap:wrap">
+<button type="button" id="tone-c" aria-pressed="true">Cercano</button>
+<button type="button" id="tone-f" aria-pressed="false">Formal</button>
+</div>
+</div>
+<div>
+<label for="agent-name" style="display:block;margin:0 0 12px;font-size:14px;font-weight:600;color:#2E2A24">Nombre del agente</label>
+<input id="agent-name" type="text" maxlength="24" value="MayordomIA" style="width:100%;box-sizing:border-box;min-height:48px;padding:0 16px;border-radius:16px;border:1.5px solid #8A8272;background:#F2EFEA;color:#111111;font-size:16px;font-family:inherit">
+<p style="margin:10px 0 0;font-size:14px;line-height:1.5;color:#2E2A24">Tu agente puede llevar el nombre y el logo que quieras: el de tu negocio o uno propio. Probá escribir otro nombre.</p>
+</div>
+<div>
+<button type="button" id="replay" style="min-height:44px;padding:0 20px;border-radius:999px;border:1.5px solid #111111;background:transparent;color:#111111;font-size:15px;font-weight:600;cursor:pointer">Repetir conversación</button>
+</div>
+</div>
+</div>
+<div class="chat" style="flex:1 1 400px;min-width:0;max-width:520px">
+<div style="background:#C9BA9E;border-radius:24px;padding:clamp(14px,4vw,20px);color:#111111;box-shadow:0 20px 50px rgba(15,27,45,0.18)">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;font-size:15px;font-weight:600;padding-bottom:12px;border-bottom:1px solid #B3A485"><span id="biz"></span><span style="font-weight:500;font-size:13px;color:#2E2A24">atendido por <span id="agent-label"></span></span></div>
+<div id="msgs" aria-live="polite" style="display:flex;flex-direction:column;gap:12px;padding:16px 0 4px;min-height:clamp(320px,80vw,420px)"></div>
+<p style="margin:8px 0 0;font-size:12px;color:#2E2A24;text-align:center">Conversación de ejemplo, con datos ilustrativos</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- PROBLEMA -->
+<section id="problema" style="background:#C9BA9E;padding:clamp(56px,10vw,96px) 0">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#111111">El problema</p>
+<h2 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:720px">Cada consulta sin respuesta rápida es una venta que se va.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:48px">
+<div style="flex:1 1 300px;min-width:0;background:#F2EFEA;border:1px solid #B3A485;border-radius:20px;padding:clamp(22px,5vw,32px)">
+<h3 style="margin:0 0 12px;font-size:20px">Respuestas tardías</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">Los clientes escriben fuera de horario y la consulta se enfría. Quien responde primero, vende.</p></div>
+<div style="flex:1 1 300px;min-width:0;background:#F2EFEA;border:1px solid #B3A485;border-radius:20px;padding:clamp(22px,5vw,32px)">
+<h3 style="margin:0 0 12px;font-size:20px">Datos en planillas, respuestas a mano</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">El stock y los precios viven en Drive, pero alguien tiene que buscarlos y copiarlos en cada chat.</p></div>
+<div style="flex:1 1 300px;min-width:0;background:#F2EFEA;border:1px solid #B3A485;border-radius:20px;padding:clamp(22px,5vw,32px)">
+<h3 style="margin:0 0 12px;font-size:20px">Siempre lo mismo</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">Disponibilidad, precio, horarios, dirección: la mayoría de las consultas se repite y consume el día del equipo.</p></div>
+</div>
+</div>
+</section>
+
+<!-- SOLUCIÓN -->
+<section id="como" style="padding:clamp(56px,10vw,96px) 0;background:#F2EFEA">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5B572B">La solución</p>
+<h2 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:760px">Un agente que habla con el cliente y lee tu Drive.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:stretch;margin-top:48px">
+<div style="flex:1 1 220px;min-width:0;border:1.5px solid #111111;border-radius:20px;padding:24px">
+<p style="margin:0 0 8px;font-size:14px;font-weight:600;color:#5B572B">1</p>
+<h3 style="margin:0 0 8px;font-size:19px">Tu cliente escribe por WhatsApp</h3>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#2E2A24">Al número de tu negocio, como siempre.</p></div>
+<div style="flex:1 1 220px;min-width:0;background:#111111;color:#F2EFEA;border-radius:20px;padding:24px">
+<p style="margin:0 0 8px;font-size:14px;font-weight:600;color:#C9BA9E">2</p>
+<h3 style="margin:0 0 8px;font-size:19px">El agente de IA entiende y consulta</h3>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#CFC7B6">Lee tu hoja de stock, tus proveedores o tus propiedades.</p></div>
+<div style="flex:1 1 220px;min-width:0;border:1.5px solid #111111;border-radius:20px;padding:24px">
+<p style="margin:0 0 8px;font-size:14px;font-weight:600;color:#5B572B">3</p>
+<h3 style="margin:0 0 8px;font-size:19px">Responde en segundos</h3>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#2E2A24">24/7, con datos reales y actualizados.</p></div>
+<div style="flex:1 1 220px;min-width:0;background:#C9BA9E;border:1.5px solid #111111;border-radius:20px;padding:24px">
+<p style="margin:0 0 8px;font-size:14px;font-weight:600;color:#111111">4</p>
+<h3 style="margin:0 0 8px;font-size:19px">Si no sabe o hay que cerrar, te llama</h3>
+<p style="margin:0;font-size:15px;line-height:1.55;color:#111111">Pasa la conversación a una persona de tu equipo.</p></div>
+</div>
+</div>
+</section>
+
+<!-- CASOS DE USO -->
+<section id="casos" style="background:#C9BA9E;padding:clamp(56px,10vw,96px) 0">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#111111">Casos de uso</p>
+<h2 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:760px">Una misma base, tres tipos de cliente.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:48px">
+<div style="flex:1 1 320px;min-width:0;background:#F2EFEA;border:1px solid #B3A485;border-radius:20px;padding:clamp(22px,5vw,32px)">
+<h3 style="margin:0 0 20px;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(22px,5.5vw,28px)">Comercios</h3>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5;color:#2E2A24">
+<li>Consulta stock y precios en tu planilla</li><li>Presupuestos al instante</li><li>Aviso cuando un producto baja del mínimo</li><li>Pedidos a proveedores desde Drive</li></ul></div>
+<div style="flex:1 1 320px;min-width:0;background:#F2EFEA;border:1px solid #B3A485;border-radius:20px;padding:clamp(22px,5vw,32px)">
+<h3 style="margin:0 0 20px;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(22px,5.5vw,28px)">Inmobiliarias</h3>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5;color:#2E2A24">
+<li>Filtra propiedades por zona y precio</li><li>Envía fichas y fotos desde la carpeta</li><li>Agenda visitas y avisa al corredor</li><li>Califica interesados</li></ul></div>
+<div style="flex:1 1 320px;min-width:0;background:#F2EFEA;border:1px solid #B3A485;border-radius:20px;padding:clamp(22px,5vw,32px)">
+<h3 style="margin:0 0 20px;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(22px,5.5vw,28px)">Profesionales</h3>
+<ul style="margin:0;padding-left:20px;display:flex;flex-direction:column;gap:12px;font-size:16px;line-height:1.5;color:#2E2A24">
+<li>Da turnos según tu agenda</li><li>Recordatorios para no perder citas</li><li>Responde consultas frecuentes</li><li>Pasa a una persona lo delicado</li></ul></div>
+</div>
+</div>
+</section>
+
+<!-- PERSONALIZACIÓN -->
+<section id="personalizacion" style="padding:clamp(56px,10vw,96px) 0;background:#F2EFEA">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5B572B">Personalización</p>
+<h2 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:760px">Un agente a tu medida, que podés ajustar cuando quieras.</h2>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.55;color:#2E2A24;max-width:680px">No es un bot genérico. Lo configuramos con la forma de hablar y las reglas de tu negocio, y los ajustes posteriores están incluidos en el abono.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:48px">
+<div style="flex:1 1 240px;min-width:0;border-top:3px solid #111111;padding-top:20px">
+<h3 style="margin:0 0 8px;font-size:20px">Nombre, logo y tono</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">El agente se presenta con el nombre y el logo que elijas, y habla cercano o formal, a tu manera.</p></div>
+<div style="flex:1 1 240px;min-width:0;border-top:3px solid #111111;padding-top:20px">
+<h3 style="margin:0 0 8px;font-size:20px">Horarios y políticas</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">Horarios, medios de pago, envíos, cambios y todo lo que tus clientes preguntan.</p></div>
+<div style="flex:1 1 240px;min-width:0;border-top:3px solid #111111;padding-top:20px">
+<h3 style="margin:0 0 8px;font-size:20px">Qué datos ve</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">Vos decidís qué hojas y columnas de tu Drive puede consultar.</p></div>
+<div style="flex:1 1 240px;min-width:0;border-top:3px solid #111111;padding-top:20px">
+<h3 style="margin:0 0 8px;font-size:20px">Cuándo te pasa la conversación</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">Descuentos, reclamos, pagos o lo que quieras manejar personalmente.</p></div>
+</div>
+</div>
+</section>
+
+<!-- PAQUETES -->
+<section id="paquetes" style="background:#111111;color:#F2EFEA;padding:clamp(56px,10vw,96px) 0">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#C9BA9E">Paquetes</p>
+<h2 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:720px">Tres formas de empezar.</h2>
+<p style="margin:16px 0 0;font-size:18px;line-height:1.55;color:#CFC7B6;max-width:680px">Cada paquete tiene un pago único de implementación, donde configuramos tu agente, y un abono mensual de mantenimiento, ajustes y soporte.</p>
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:48px;align-items:stretch">
+<div style="flex:1 1 320px;min-width:0;border:1px solid #3A3631;border-radius:20px;padding:clamp(22px,5vw,32px);display:flex;flex-direction:column;gap:16px">
+<h3 style="margin:0;font-size:22px">Inicial</h3>
+<p style="margin:0;font-size:15px;color:#BDB4A2">Ideal para comercio chico</p>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#E3E9F3">Agente de preguntas frecuentes y horarios.</p>
+<div style="margin-top:auto;padding-top:16px;border-top:1px solid #3A3631">
+<p style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-size:clamp(26px,7vw,34px);font-weight:700">USD 40<span style="font-size:16px;font-family:'DM Sans',sans-serif;color:#BDB4A2"> / mes</span></p>
+<p style="margin:4px 0 0;font-size:15px;color:#BDB4A2">+ implementación única de USD 150</p></div></div>
+<div style="flex:1 1 320px;min-width:0;background:#C9BA9E;color:#111111;border-radius:20px;padding:clamp(22px,5vw,32px);display:flex;flex-direction:column;gap:16px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0;font-size:22px">Profesional</h3><span style="font-size:13px;font-weight:600;background:#111111;color:#F2EFEA;border-radius:999px;padding:4px 12px">Recomendado</span></div>
+<p style="margin:0;font-size:15px;color:#2E2A24">Ideal para comercios e inmobiliarias</p>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#2E2A24">Todo lo del Inicial, más conexión a Drive: stock, precios y proveedores.</p>
+<div style="margin-top:auto;padding-top:16px;border-top:1px solid #111111">
+<p style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-size:clamp(26px,7vw,34px);font-weight:700">USD 90<span style="font-size:16px;font-family:'DM Sans',sans-serif;color:#2E2A24"> / mes</span></p>
+<p style="margin:4px 0 0;font-size:15px;color:#2E2A24">+ implementación única de USD 350</p></div></div>
+<div style="flex:1 1 320px;min-width:0;border:1px solid #3A3631;border-radius:20px;padding:clamp(22px,5vw,32px);display:flex;flex-direction:column;gap:16px">
+<h3 style="margin:0;font-size:22px">A medida</h3>
+<p style="margin:0;font-size:15px;color:#BDB4A2">Ideal para cadenas e inmobiliarias grandes</p>
+<p style="margin:0;font-size:16px;line-height:1.5;color:#E3E9F3">Integraciones, CRM y flujos propios.</p>
+<div style="margin-top:auto;padding-top:16px;border-top:1px solid #3A3631">
+<p style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-size:clamp(26px,7vw,34px);font-weight:700">Desde USD 200<span style="font-size:16px;font-family:'DM Sans',sans-serif;color:#BDB4A2"> / mes</span></p>
+<p style="margin:4px 0 0;font-size:15px;color:#BDB4A2">Implementación según alcance</p></div></div>
+</div>
+</div>
+</section>
+
+<!-- CÓMO EMPEZAMOS -->
+<section style="padding:clamp(56px,10vw,96px) 0;background:#F2EFEA">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<p style="margin:0 0 12px;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#5B572B">Cómo empezamos</p>
+<h2 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:760px">De tu planilla a tu agente, en tres pasos.</h2>
+<div style="display:flex;flex-wrap:wrap;gap:24px;margin-top:48px">
+<div style="flex:1 1 300px;min-width:0;border-top:3px solid #111111;padding-top:20px">
+<h3 style="margin:0 0 8px;font-size:20px">1. Relevamiento</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">Entendemos tu negocio, tus consultas más frecuentes y cómo están organizados tus datos.</p></div>
+<div style="flex:1 1 300px;min-width:0;border-top:3px solid #111111;padding-top:20px">
+<h3 style="margin:0 0 8px;font-size:20px">2. Implementación</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">Conectamos tu Drive, configuramos el tono y las reglas del agente y lo probamos con vos.</p></div>
+<div style="flex:1 1 300px;min-width:0;border-top:3px solid #111111;padding-top:20px">
+<h3 style="margin:0 0 8px;font-size:20px">3. Puesta en marcha y soporte</h3>
+<p style="margin:0;font-size:16px;line-height:1.6;color:#2E2A24">Tu agente empieza a atender y nos ocupamos del mantenimiento, los ajustes y el soporte.</p></div>
+</div>
+</div>
+</section>
+
+<!-- CTA -->
+<section id="contacto" style="padding:clamp(56px,10vw,96px) 0;background:#C9BA9E">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px">
+<div style="background:#111111;color:#F2EFEA;border-radius:28px;padding:clamp(40px,8vw,64px) clamp(20px,5vw,40px);text-align:center">
+<h2 style="margin:0 auto;font-family:'Montserrat',system-ui,sans-serif;font-weight:700;font-size:clamp(28px,6.5vw,42px);line-height:1.1;letter-spacing:-0.01em;max-width:680px">Que tu WhatsApp trabaje también cuando vos descansás.</h2>
+<p style="margin:20px auto 0;font-size:18px;line-height:1.55;color:#CFC7B6;max-width:560px">Contanos qué vendés y cómo atendés hoy, y te pasamos un presupuesto de implementación.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:32px">
+<a class="btn btn-main" href="https://wa.me/[TU-NUMERO]">Escribir por WhatsApp</a>
+<a class="btn" href="mailto:[TU-EMAIL]" style="border:1.5px solid #8A8272;color:#F2EFEA">Enviar un email</a>
+</div>
+</div>
+</div>
+</section>
+
+<footer style="background:#F2EFEA;border-top:1px solid #B3A485;padding:clamp(22px,5vw,32px) 0">
+<div style="max-width:1120px;margin:0 auto;padding:0 24px;display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;font-size:14px;color:#2E2A24">
+<span style="font-family:'Montserrat',system-ui,sans-serif;font-size:18px;font-weight:700;color:#111111">MayordomIA</span>
+<span>Pensado para cuidar los datos personales según la Ley 25.326.</span>
+</div>
+</footer>
+
+</div>
+<script>
+
+const SCENES = [
+{ label: 'Inmobiliaria: propiedades y visita', desc: 'Filtro por zona y precio, fichas y agenda de visita', biz: 'Inmobiliaria Rivera', m: [
+ { a: false, t: 'Busco un 2 ambientes en Caballito hasta USD 120.000.' },
+ { a: true, t: 'Tengo 3 opciones en esa zona y ese rango. Te mando las fichas con fotos.', f: 'Disponemos de 3 opciones en esa zona y rango. Le envío las fichas con fotografías.' },
+ { a: false, t: 'Me interesa la segunda. ¿Puedo verla el sábado?' },
+ { a: true, t: 'Claro. El sábado hay lugar a las 11 o a las 16. ¿Cuál te viene mejor?', f: 'Por supuesto. El sábado hay disponibilidad a las 11 o a las 16. ¿Cuál prefiere?' },
+ { a: false, t: 'A las 11.' },
+ { a: true, t: 'Agendado. Le aviso al corredor y te mando la dirección y un recordatorio.', f: 'Agendado. Notifico al corredor y le envío la dirección y un recordatorio.' } ] },
+{ label: 'Comercio: stock y presupuesto', desc: 'Consulta de stock, presupuesto y paso a una persona', biz: 'Ferretería Don Mario', m: [
+ { a: false, t: 'Hola, ¿tienen taladro percutor de 750 W?' },
+ { a: true, t: '¡Hola! Sí, hay stock. ¿Querés que te arme un presupuesto?', f: 'Buenos días. Sí, contamos con stock. ¿Desea que le prepare un presupuesto?' },
+ { a: false, t: 'Sí, 2 taladros y un juego de mechas.' },
+ { a: true, t: 'Listo: 2 taladros percutor 750 W y 1 juego de mechas, con los precios de hoy. Te lo mando por acá.', f: 'Perfecto: 2 taladros percutor 750 W y 1 juego de mechas, con los precios vigentes. Se lo envío por este medio.' },
+ { a: false, t: '¿Me hacen descuento por cantidad?' },
+ { a: true, t: 'Eso lo define el dueño. Ya le avisé y te escribe en unos minutos.', f: 'Ese punto lo define el propietario. Ya le di aviso y se comunicará con usted en breve.' } ] },
+{ label: 'Profesional: turno y consulta', desc: 'Turno según agenda y derivación de lo delicado', biz: 'Consultorio Dra. Pérez', m: [
+ { a: false, t: 'Hola, ¿tienen turno esta semana?' },
+ { a: true, t: 'Hola. Hay lugar el miércoles a las 10:00 o el jueves a las 15:30. ¿Cuál preferís?', f: 'Buenos días. Hay disponibilidad el miércoles a las 10:00 o el jueves a las 15:30. ¿Cuál prefiere?' },
+ { a: false, t: 'El jueves.' },
+ { a: true, t: 'Reservado el jueves a las 15:30. El día anterior te escribo para recordártelo.', f: 'Reservado el jueves a las 15:30. El día anterior le enviaré un recordatorio.' },
+ { a: false, t: 'Tengo una duda sobre mi caso, ¿me pueden llamar?' },
+ { a: true, t: 'Eso conviene hablarlo con la profesional. Le paso tu consulta y te contacta.', f: 'Ese tema es mejor tratarlo con la profesional. Le traslado su consulta y se comunicará con usted.' } ] }
+];
+const ON = 'display:block;width:100%;text-align:left;min-height:44px;padding:14px 18px;border-radius:16px;border:1.5px solid #111111;background:#111111;color:#F2EFEA;cursor:pointer';
+const OFF = 'display:block;width:100%;text-align:left;min-height:44px;padding:14px 18px;border-radius:16px;border:1.5px solid #8A8272;background:#F2EFEA;color:#111111;cursor:pointer';
+const PON = 'min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid #111111;background:#111111;color:#F2EFEA;font-size:15px;font-weight:600;cursor:pointer';
+const POFF = 'min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid #8A8272;background:#F2EFEA;color:#111111;font-size:15px;font-weight:600;cursor:pointer';
+
+const $=(id)=>document.getElementById(id);
+let sc=0,tone='c',shown=1,timer=null,name='MayordomIA';
+const AV='assets/mascota.png';
+function agentName(){return name.trim()||'Tu agente';}
+function el(tag,style,text){const e=document.createElement(tag);if(style)e.style.cssText=style;if(text!==undefined)e.textContent=text;return e;}
+function render(){
+ const scene=SCENES[sc];
+ $('biz').textContent=scene.biz;$('agent-label').textContent=agentName();
+ const tabs=$('tabs');tabs.textContent='';
+ SCENES.forEach((d,i)=>{const b=el('button',i===sc?ON:OFF);b.type='button';b.setAttribute('aria-pressed',String(i===sc));
+  b.appendChild(el('span','display:block;font-size:17px;font-weight:600',d.label));
+  b.appendChild(el('span','display:block;margin-top:4px;font-size:14px;line-height:1.4;opacity:0.85',d.desc));
+  b.onclick=()=>{sc=i;play();};tabs.appendChild(b);});
+ const msgs=$('msgs');msgs.textContent='';
+ scene.m.slice(0,shown).forEach((m)=>{
+  if(m.a){
+   const row=el('div','align-self:flex-end;max-width:94%;display:flex;gap:8px;align-items:flex-end');
+   const col=el('div','min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-end');
+   col.appendChild(el('span','font-size:12px;font-weight:600;color:#2E2A24',agentName()));
+   col.appendChild(el('div','background:#111111;color:#F2EFEA;border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:15px;line-height:1.45',tone==='f'?m.f:m.t));
+   const img=el('img','width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#F2EFEA');img.src=AV;img.alt='';
+   row.appendChild(col);row.appendChild(img);msgs.appendChild(row);
+  }else{
+   msgs.appendChild(el('div','align-self:flex-start;max-width:82%;background:#F2EFEA;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;line-height:1.45',m.t));
+  }});
+ $('tone-c').style.cssText=tone==='c'?PON:POFF;$('tone-f').style.cssText=tone==='f'?PON:POFF;
+ $('tone-c').setAttribute('aria-pressed',String(tone==='c'));$('tone-f').setAttribute('aria-pressed',String(tone==='f'));
+}
+function play(){clearInterval(timer);shown=1;render();
+ timer=setInterval(()=>{if(shown>=SCENES[sc].m.length){clearInterval(timer);return;}shown++;render();},1500);}
+$('tone-c').onclick=()=>{tone='c';render();};
+$('tone-f').onclick=()=>{tone='f';render();};
+$('replay').onclick=play;
+$('agent-name').addEventListener('input',(e)=>{name=e.target.value;render();});
+play();
+
+</script>
+</body>
+</html>
