@@ -5,4 +5,4 @@ Landing estática (HTML, CSS y JavaScript sin dependencias) de MayordomIA, agent
 - `index.html`: la página completa, incluida la simulación de conversación.
 - `assets/mascota.png`: logo del agente.
 
-Pendiente antes de publicar: reemplazar `[TU-NUMERO]` y `[TU-EMAIL]` en los botones de contacto.
+Contacto: el botón de WhatsApp del cierre abre un chat con el número configurado en `index.html`.
