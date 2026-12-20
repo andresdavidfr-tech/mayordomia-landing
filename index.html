@@ -15,7 +15,33 @@ a{color:#56632F}a:hover{color:#3A3631}
 button{font-family:inherit}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 @media(max-width:859px){.simleft{display:contents}.g1,.g2,.chat{flex:1 1 100%!important;max-width:none!important;min-width:0}.g1{order:1}.chat{order:2}.g2{order:3}.tabs{flex-direction:row!important;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tabs button{width:auto!important;min-width:240px;flex:none;scroll-snap-align:start}}
-@media(max-width:640px){.nl{display:none!important}.herobtns .btn{flex:1 1 100%}}
+@media(max-width:859px){.nl{display:none!important}}
+@media(max-width:640px){.navcta{display:none!important}.herobtns .btn{flex:1 1 100%}}
+/* Animaciones */
+.btn{transition:transform .2s ease,background-color .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(35,34,30,.18)}
+.btn:active{transform:translateY(0)}
+.js .rv{opacity:0;transform:translateY(28px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1;transform:none}
+.card-h{transition:transform .25s ease,box-shadow .25s ease}
+.card-h:hover{transform:translateY(-5px);box-shadow:0 16px 34px rgba(35,34,30,.12)}
+@keyframes up{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+.js .hu{opacity:0;animation:up .8s cubic-bezier(.2,.7,.2,1) forwards}
+.h1{animation-delay:.1s}.h2{animation-delay:.25s}.h3{animation-delay:.4s}.h4{animation-delay:.55s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-5px) rotate(-3deg)}}
+.logo-bob{animation:bob 3.6s ease-in-out infinite;transform-origin:50% 80%}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(138,154,91,.55)}70%{box-shadow:0 0 0 14px rgba(138,154,91,0)}100%{box-shadow:0 0 0 0 rgba(138,154,91,0)}}
+.pulse{animation:pulse 2.4s ease-out infinite}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.96)}to{opacity:1;transform:none}}
+.pop{animation:pop .35s cubic-bezier(.2,.7,.2,1)}
+@keyframes dot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.dots span{display:inline-block;width:7px;height:7px;margin:0 2px;border-radius:50%;background:#23221E;animation:dot 1.1s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+.fab{position:fixed;left:50%;bottom:18px;z-index:50;transform:translate(-50%,90px);opacity:0;pointer-events:none;background:#23221E;color:#FAF5EA;box-shadow:0 10px 28px rgba(35,34,30,.35);transition:transform .35s ease,opacity .35s ease}
+.fab.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.fab:hover{transform:translate(-50%,-2px);color:#FAF5EA}
+@media(min-width:860px){.fab{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv,.js .hu{opacity:1!important;transform:none!important}}
 .fl{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:600;color:#FAF5EA}
 .fl input[type=text],.fl input[type=tel],.fl input[type=email]{min-height:48px;box-sizing:border-box;border-radius:14px;border:1.5px solid #8A8272;background:#FAF5EA;color:#23221E;padding:0 16px;font-size:16px;font-family:inherit;font-weight:400}
 .fl input:focus{outline:3px solid #8A9A5B;outline-offset:1px}
@@ -24,6 +50,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 .pill input:checked+span{background:#8A9A5B;color:#23221E;border-color:#8A9A5B}
 .pill input:focus-visible+span{outline:3px solid #8A9A5B;outline-offset:2px}
 </style>
+<script>document.documentElement.className+=' js'</script>
 </head>
 <body>
 <div style="width:100%;background:#FAF5EA">
@@ -32,26 +59,26 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 <div style="background:#23221E;color:#FAF5EA;text-align:center;padding:12px 24px;font-size:clamp(14px,3.8vw,16px);line-height:1.4;font-weight:600"><span style="color:#A9B77B">Promo diciembre y enero:</span> instalación y primer mes sin costo. <a href="#contacto" style="color:#FAF5EA;text-decoration:underline;white-space:nowrap">Quiero que me contacten</a></div>
 <header style="background:#EFE5CF;color:#23221E">
 <div style="max-width:1120px;margin:0 auto;padding:0 24px">
-<nav style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 0">
+<nav style="display:flex;flex-wrap:nowrap;gap:16px;align-items:center;justify-content:space-between;padding:24px 0">
 <div style="display:flex;align-items:center;gap:12px">
-<img src="assets/logo.png" alt="Logo de MayordomIA: campana de servicio con globo de chat" style="height:clamp(48px,12vw,60px);width:auto;flex:none">
+<img class="logo-bob" src="assets/logo.png" alt="Logo de MayordomIA: campana de servicio con globo de chat" style="height:clamp(48px,12vw,60px);width:auto;flex:none">
 <span style="display:inline-block;background:#23221E;color:#DFD0AE;border-radius:999px;padding:10px clamp(16px,4vw,24px);font-family:'Montserrat',system-ui,sans-serif;font-size:clamp(20px,5vw,24px);font-weight:800;letter-spacing:-0.01em">Mayordom<span style="color:#FFFFFF">IA</span></span>
 </div>
 <div style="display:flex;flex-wrap:wrap;gap:24px;align-items:center;font-size:15px;font-weight:500">
 <a class="nl" href="#simulacion" style="color:#23221E;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Simulación</a>
 <a class="nl" href="#personalizacion" style="color:#23221E;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Personalización</a>
 <a class="nl" href="#paquetes" style="color:#23221E;text-decoration:none;min-height:44px;display:inline-flex;align-items:center">Paquetes</a>
-<a class="btn" href="#contacto" style="min-height:44px;padding:0 20px;font-size:15px;background:#23221E;color:#FAF5EA">Pedir presupuesto</a>
+<a class="btn navcta" href="#contacto" style="min-height:44px;padding:0 20px;font-size:15px;background:#23221E;color:#FAF5EA;white-space:nowrap">Pedir presupuesto</a>
 </div>
 </nav>
 <div style="padding:clamp(40px,8vw,72px) 0 clamp(56px,10vw,104px);max-width:820px">
-<h1 style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:clamp(38px,10vw,72px);line-height:1.02;letter-spacing:-0.025em">Atiende como vos. Sin dormir.</h1>
-<p style="margin:28px 0 0;font-size:clamp(17px,4.6vw,21px);line-height:1.5;color:#23221E;max-width:640px">Tu mayordomo digital atiende cada WhatsApp con la pasión del dueño, con los precios y el stock reales de tu planilla de Drive. Cuando hay que cerrar la venta, te pasa la conversación a ti.</p>
-<div class="herobtns" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
-<a class="btn" href="#simulacion" style="background:#23221E;color:#FAF5EA">Ver una conversación</a>
+<h1 class="hu h1" style="margin:0;font-family:'Montserrat',system-ui,sans-serif;font-weight:800;font-size:clamp(38px,10vw,72px);line-height:1.02;letter-spacing:-0.025em">Atiende como vos. Sin dormir.</h1>
+<p class="hu h2" style="margin:28px 0 0;font-size:clamp(17px,4.6vw,21px);line-height:1.5;color:#23221E;max-width:640px">Tu mayordomo digital atiende cada WhatsApp con la pasión del dueño, con los precios y el stock reales de tu planilla de Drive. Cuando hay que cerrar la venta, te pasa la conversación a ti.</p>
+<div class="herobtns hu h3" style="display:flex;flex-wrap:wrap;gap:12px;margin-top:32px">
+<a class="btn pulse" href="#simulacion" style="background:#23221E;color:#FAF5EA">Ver una conversación</a>
 <a class="btn" href="#paquetes" style="border:1.5px solid #23221E;color:#23221E">Ver paquetes</a>
 </div>
-<p style="margin:40px 0 0;font-size:15px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">No duerme · No falta · Siempre atento y dispuesto</p>
+<p class="hu h4" style="margin:40px 0 0;font-size:15px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase">No duerme · No falta · Siempre atento y dispuesto</p>
 </div>
 </div>
 </header>
@@ -274,6 +301,7 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 </footer>
 
 </div>
+<a id="fab" class="btn fab" href="#contacto">Pedir presupuesto</a>
 <script>
 
 const SCENES = [
@@ -305,7 +333,7 @@ const PON = 'min-height:44px;padding:0 22px;border-radius:999px;border:1.5px sol
 const POFF = 'min-height:44px;padding:0 22px;border-radius:999px;border:1.5px solid #8A8272;background:#FAF5EA;color:#23221E;font-size:15px;font-weight:600;cursor:pointer';
 
 const $=(id)=>document.getElementById(id);
-let sc=0,tone='c',shown=1,timer=null,name='MayordomIA';
+let sc=0,tone='c',shown=1,timer=null,name='MayordomIA',typing=false,newest=false,token=0;
 const AV='assets/logo-avatar.png';
 function agentName(){return name.trim()||'Tu agente';}
 function el(tag,style,text){const e=document.createElement(tag);if(style)e.style.cssText=style;if(text!==undefined)e.textContent=text;return e;}
@@ -318,28 +346,65 @@ function render(){
   b.appendChild(el('span','display:block;margin-top:4px;font-size:14px;line-height:1.4;opacity:0.85',d.desc));
   b.onclick=()=>{sc=i;play();};tabs.appendChild(b);});
  const msgs=$('msgs');msgs.textContent='';
- scene.m.slice(0,shown).forEach((m)=>{
+ const anim=newest;newest=false;
+ scene.m.slice(0,shown).forEach((m,idx,arr)=>{
+  const isNew=anim&&idx===arr.length-1;
   if(m.a){
-   const row=el('div','align-self:flex-end;max-width:94%;display:flex;gap:8px;align-items:flex-end');
+   const row=el('div','align-self:flex-end;max-width:94%;display:flex;gap:8px;align-items:flex-end');if(isNew)row.className='pop';
    const col=el('div','min-width:0;display:flex;flex-direction:column;gap:4px;align-items:flex-end');
    col.appendChild(el('span','font-size:12px;font-weight:600;color:#2E2A24',agentName()));
    col.appendChild(el('div','background:#8A9A5B;color:#23221E;border-radius:16px 16px 4px 16px;padding:12px 14px;font-size:15px;line-height:1.45',tone==='f'?m.f:m.t));
    const img=el('img','width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#FAF5EA');img.src=AV;img.alt='';
    row.appendChild(col);row.appendChild(img);msgs.appendChild(row);
   }else{
-   msgs.appendChild(el('div','align-self:flex-start;max-width:82%;background:#FAF5EA;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;line-height:1.45',m.t));
+   const u=el('div','align-self:flex-start;max-width:82%;background:#FAF5EA;border-radius:16px 16px 16px 4px;padding:12px 14px;font-size:15px;line-height:1.45',m.t);if(isNew)u.className='pop';msgs.appendChild(u);
   }});
+ if(typing){
+  const row=el('div','align-self:flex-end;display:flex;gap:8px;align-items:flex-end');row.className='pop';
+  const b=el('div','background:#8A9A5B;border-radius:16px 16px 4px 16px;padding:14px 16px');b.className='dots';b.setAttribute('aria-label','escribiendo');
+  for(let i=0;i<3;i++)b.appendChild(document.createElement('span'));
+  const img=el('img','width:36px;height:36px;border-radius:50%;object-fit:cover;flex:none;background:#FAF5EA');img.src=AV;img.alt='';
+  row.appendChild(b);row.appendChild(img);msgs.appendChild(row);
+ }
  $('tone-c').style.cssText=tone==='c'?PON:POFF;$('tone-f').style.cssText=tone==='f'?PON:POFF;
  $('tone-c').setAttribute('aria-pressed',String(tone==='c'));$('tone-f').setAttribute('aria-pressed',String(tone==='f'));
 }
-function play(){clearInterval(timer);shown=1;render();
- timer=setInterval(()=>{if(shown>=SCENES[sc].m.length){clearInterval(timer);return;}shown++;render();},1500);}
+function play(){token++;clearTimeout(timer);shown=1;typing=false;newest=false;render();loop(token);}
+function loop(my){
+ timer=setTimeout(()=>{
+  if(my!==token)return;
+  const next=SCENES[sc].m[shown];if(!next)return;
+  const adv=()=>{if(my!==token)return;typing=false;shown++;newest=true;render();loop(my);};
+  if(next.a){typing=true;render();setTimeout(adv,900);}else adv();
+ },1200);}
 $('tone-c').onclick=()=>{tone='c';render();};
 $('tone-f').onclick=()=>{tone='f';render();};
 $('replay').onclick=play;
 $('agent-name').addEventListener('input',(e)=>{name=e.target.value;render();});
 play();
 
+// Animaciones al hacer scroll y botón flotante
+(function(){
+ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var io=('IntersectionObserver' in window&&!reduce)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var t=e.target;t.classList.add('in');io.unobserve(t);setTimeout(function(){t.classList.remove('rv','in');t.style.transitionDelay=''},1400)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'}):null;
+ function watch(n,i){n.classList.add('rv');n.style.transitionDelay=Math.min(i,5)*90+'ms';if(io)io.observe(n);else n.classList.add('in')}
+ document.querySelectorAll('section > div').forEach(function(wrap){
+  Array.prototype.forEach.call(wrap.children,function(c){
+   if(c.classList.contains('simwrap')){c.querySelectorAll('.g1,.g2,.chat').forEach(function(n,i){watch(n,i)});return}
+   var multi=c.tagName==='DIV'&&getComputedStyle(c).display==='flex'&&c.children.length>1;
+   if(multi){Array.prototype.forEach.call(c.children,function(k,i){watch(k,i);k.classList.add('card-h')})}
+   else watch(c,0);
+  });
+ });
+ var fab=document.getElementById('fab'),form=document.getElementById('contacto');
+ function fabUpdate(){
+  if(!fab)return;
+  var y=window.scrollY||document.documentElement.scrollTop,r=form.getBoundingClientRect();
+  var inForm=r.top<window.innerHeight*0.8&&r.bottom>0;
+  fab.classList.toggle('show',y>500&&!inForm);
+ }
+ window.addEventListener('scroll',fabUpdate,{passive:true});window.addEventListener('resize',fabUpdate);fabUpdate();
+})();
 
 (function(){
 var ENDPOINT='https://formsubmit.co/ajax/andresdavidfr@gmail.com';
